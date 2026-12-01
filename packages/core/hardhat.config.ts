@@ -35,8 +35,11 @@ export default {
         gasPrice: 20,
         currency: "USD",
         token: "ETH",
-        tokenPrice: "3800.00",
+        tokenPrice: "1680.00",
         includeIntrinsicGas: true,
-        excludeContracts: ["MockERC20"],
+        excludeContracts: [
+            "MockERC20",
+            "MockFeeERC20",
+        ],
     },
 } satisfies HardhatUserConfig

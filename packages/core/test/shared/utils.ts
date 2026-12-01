@@ -13,25 +13,29 @@ export enum Interval {
     Annually,
 }
 
-export type Bucket = { name: string; interval: Interval };
-export type Endpoint = { amount: bigint; token: string; bucket: string };
-
-// Mirrors BucketUtils.tag
-export function bucketTag(bucket: Bucket): string {
-    return ethers.keccak256(coder.encode(["string", "uint8"], [bucket.name, bucket.interval])).slice(0, 10);
+// Mirrors FluentToken.Outcome
+export enum Outcome {
+    Renewed,
+    NotSubscribed,
+    Cancelled,
+    NotDue,
+    Lapsed,
+    Unfunded,
 }
 
-// Mirrors EndpointUtils.tag
-export function endpointTag(endpoint: Endpoint): string {
-    return ethers.keccak256(coder.encode(["address", "bytes4"], [endpoint.token, endpoint.bucket])).slice(0, 10);
-}
+export type Plan = { provider: string; price: bigint; interval: Interval; tier: string };
 
 // Mirrors ProviderUtils.id
 export function providerId(name: string, owner: string): string {
     return ethers.keccak256(coder.encode(["address", "string"], [owner, name]));
 }
 
-// Mirrors the id FluentHost.openChannel derives
-export function channelId(provider: string, account: string): string {
-    return ethers.keccak256(coder.encode(["bytes32", "address"], [provider, account]));
+// Mirrors FluentToken._id
+export function planId(token: string, plan: Plan): string {
+    const terms = coder.encode(
+        ["address", "bytes32", "uint256", "uint8", "bytes32"],
+        [token, plan.provider, plan.price, plan.interval, plan.tier],
+    );
+
+    return ethers.keccak256(terms).slice(0, 42);
 }

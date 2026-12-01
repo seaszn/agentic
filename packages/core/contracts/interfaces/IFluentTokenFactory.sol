@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.27;
 
-import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
-import {IFluentToken} from "./IFluentToken.sol";
+import {Settings} from "./IFluentHost.sol";
 
 interface IFluentTokenFactory {
-    function createToken(
-        IERC20Metadata underlying
-    ) external returns (IFluentToken);
+    function createToken(address underlying, uint256 minPrice) external returns (address);
 
-    function implementation() external view returns (IFluentToken);
+    function configure(Settings calldata settings) external;
+
+    function implementation() external view returns (address);
+
+    function tokenOf(address underlying) external view returns (address);
 
     function whitelisted(address token) external view returns (bool);
+
+    function getTokens() external view returns (address[] memory);
 }
