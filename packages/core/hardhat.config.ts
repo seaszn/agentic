@@ -11,12 +11,14 @@ export default {
                 settings: {
                     evmVersion: 'cancun',
                     viaIR: true,
+                    optimizer: { enabled: true, runs: 200 },
                 },
             },
             {
                 version: "0.8.4",
                 settings: {
                     evmVersion: 'shanghai',
+                    optimizer: { enabled: true, runs: 200 },
                 },
             },
         ],
