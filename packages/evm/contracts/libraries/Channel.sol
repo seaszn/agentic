@@ -32,8 +32,9 @@ library ChannelUtils {
             Interval interval
         ) = provider.getTransaction(providerId, endpoint);
 
-        (uint value, uint discounted) = _feeValue(total, fee, 0);
-        IFluentToken(token).transact(account, recipient, value, discounted);
+        // transact takes the fee out of the value itself, so pass the gross total
+        (, uint discounted) = _feeValue(total, fee, 0);
+        IFluentToken(token).transact(account, recipient, total, discounted);
 
         self.provider = providerId;
         self.account = account;

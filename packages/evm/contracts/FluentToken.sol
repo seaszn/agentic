@@ -35,8 +35,8 @@ contract FluentToken is
         string calldata symbol_
     ) external initializer {
         __Context_init();
-        __ERC20Wrapper_init(token_);
         __ERC20_init(name_, symbol_);
+        __ERC20Wrapper_init(token_);
         __FluentRoutable_init(host_);
     }
 

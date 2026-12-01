@@ -89,7 +89,7 @@ contract FluentProvider is
         BucketCollection storage buckets_ = _buckets[provider];
         for (uint i; i < buckets.length; i++) {
             if (!buckets_.add(buckets[i].tag(), buckets[i])) {
-                revert EndpointAlreadyExists();
+                revert BucketAlreadyExists();
             }
         }
 

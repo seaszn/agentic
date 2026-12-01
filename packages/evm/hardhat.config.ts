@@ -21,6 +21,9 @@ export default {
             },
         ],
     },
+    paths: {
+        cache: ".cache",
+    },
     typechain: {
         outDir: "+types",
     },

@@ -3,7 +3,8 @@
     "version": "1.0.0",
     "private": true,
     "scripts": {
-        "compile": "hardhat compile"
+        "compile": "hardhat compile",
+        "test": "hardhat test"
     },
     "dependencies": {
         "@chainlink/contracts": "catalog:",
@@ -13,6 +14,7 @@
     },
     "devDependencies": {
         "@nomicfoundation/hardhat-ethers": "catalog:",
+        "@nomicfoundation/hardhat-network-helpers": "catalog:",
         "@nomicfoundation/hardhat-toolbox": "catalog:",
         "@openzeppelin/hardhat-upgrades": "catalog:",
         "@types/chai": "catalog:",
