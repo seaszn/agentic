@@ -193,9 +193,9 @@ demo/compare/
 services/issuer/.diesel/.diesel_lock
 
 # Hardhat: compiler output, caches and generated typings
-packages/*/artifacts/
+packages/*/.artifacts/
 packages/*/.cache/
-packages/*/+types/
+packages/*/.types/
 packages/*/coverage.json
 packages/*/gasReporterOutput.json
 # hardhat-foundry: forge's output and cache
