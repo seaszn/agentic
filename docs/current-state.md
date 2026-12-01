@@ -1,16 +1,18 @@
-# Current state of `packages/core`
+# State of `packages/core` before the rewrite
 
 Reviewed on 2026-12-01 at commit `29e4dc1`. Where the evidence column says "reproduced", the behaviour was run against the contracts. The rest was read from the code.
 
-## What exists
+This document describes the contracts as they were at that commit. They have since been removed from the repo, and their source and tests are in the git history. What replaced them is described in [target-design.md](target-design.md). The new wrapped token reuses the name FluentToken; everything below is about the old one.
+
+## What existed
 
 Three contracts, each behind its own UUPS proxy. The layout resembles Superfluid's (a host, a wrapper token, sentinels), with payments in fixed steps instead of a continuous stream. That is an observation from the naming; nothing in the repo states it.
 
 | Contract | Role |
 | --- | --- |
-| [FluentToken](../packages/core/contracts/FluentToken.sol) | Wraps one ERC-20 one-to-one. Holders deposit and withdraw freely. Only the host may call `transact` and `transactFor`, which move balances without an allowance. |
-| [FluentProvider](../packages/core/contracts/FluentProvider.sol) | Registry of providers and what they sell. |
-| [FluentHost](../packages/core/contracts/FluentHost.sol) | Holds subscriptions and charges them. |
+| FluentToken | Wraps one ERC-20 one-to-one. Holders deposit and withdraw freely. Only the host may call `transact` and `transactFor`, which move balances without an allowance. |
+| FluentProvider | Registry of providers and what they sell. |
+| FluentHost | Holds subscriptions and charges them. |
 
 The code's names for the terms in the [README](README.md#terms):
 
