@@ -23,9 +23,10 @@ export default {
     },
     paths: {
         cache: ".cache",
+        artifacts: ".artifacts"
     },
     typechain: {
-        outDir: "+types",
+        outDir: ".types",
     },
     gasReporter: {
         L1: "ethereum",
