@@ -2,8 +2,9 @@
     "name": "@agentic/governance",
     "version": "1.0.0",
     "private": true,
-    "type": "module",
-    "scripts": {},
+    "scripts": {
+        "compile": "hardhat compile"
+    },
     "dependencies": {
         "@chainlink/contracts": "catalog:",
         "@nomicfoundation/hardhat-foundry": "catalog:",
@@ -14,6 +15,10 @@
         "@nomicfoundation/hardhat-ethers": "catalog:",
         "@nomicfoundation/hardhat-toolbox": "catalog:",
         "@openzeppelin/hardhat-upgrades": "catalog:",
+        "@types/chai": "catalog:",
+        "@types/mocha": "catalog:",
+        "chai": "catalog:",
+        "ethers": "catalog:",
         "hardhat": "catalog:",
         "hardhat-gas-reporter": "catalog:"
     }

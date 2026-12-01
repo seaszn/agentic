@@ -1,0 +1,46 @@
+{
+    "$schema": "https://turbo.build/schema.json",
+    "tasks": {
+        "build": {
+            "dependsOn": [
+                "^build"
+            ],
+            "outputs": [
+                "dist/**"
+            ]
+        },
+        "typecheck": {
+            "dependsOn": [
+                "build",
+                "^build"
+            ],
+            "inputs": [
+                "src/**",
+                "lib/**",
+                "test/**",
+                "tsconfig.json",
+                "$TURBO_ROOT$/tsconfig.json"
+            ]
+        },
+        "test": {
+            "dependsOn": [
+                "build"
+            ],
+            "inputs": [
+                "$TURBO_DEFAULT$"
+            ]
+        },
+        "docs": {
+            "dependsOn": [
+                "build",
+                "^build"
+            ]
+        },
+        "bench": {
+            "dependsOn": [
+                "^build"
+            ],
+            "cache": false
+        }
+    }
+}

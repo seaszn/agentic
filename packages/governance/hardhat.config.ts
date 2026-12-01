@@ -9,9 +9,9 @@ export default {
             {
                 version: "0.8.27",
                 settings: {
-                    evmVersion: 'shanghai',
+                    evmVersion: 'cancun',
                     viaIR: true,
-                 },
+                },
             },
             {
                 version: "0.8.4",
@@ -21,12 +21,15 @@ export default {
             },
         ],
     },
+    typechain: {
+        outDir: "+types",
+    },
     gasReporter: {
         L1: "ethereum",
         gasPrice: 20,
         currency: "USD",
         token: "ETH",
-        tokenPrice: "3800.00" as any,
+        tokenPrice: "3800.00",
         includeIntrinsicGas: true,
         excludeContracts: ["MockERC20"],
     },

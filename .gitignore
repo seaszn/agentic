@@ -191,3 +191,16 @@ demo/compare/
 
 # What diesel locks the issuer's migrations with while it changes them.
 services/issuer/.diesel/.diesel_lock
+
+# Hardhat: compiler output, caches and generated typings
+packages/*/artifacts/
+packages/*/cache/
+packages/*/+types/
+packages/*/coverage.json
+packages/*/gasReporterOutput.json
+# hardhat-foundry: forge's output and cache
+packages/*/out/
+packages/*/cache_forge/
+# Deployments to the local hardhat network (31337); keep real-network ones
+packages/*/.openzeppelin/unknown-31337.json
+packages/*/ignition/deployments/chain-31337/
