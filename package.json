@@ -1,0 +1,28 @@
+{
+    "name": "@agentic/monorepo",
+    "license": "UNLICENSED",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@10.33.0",
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "build": "turbo run build",
+        "lint": "biome check .",
+        "format": "biome check --write .",
+        "typecheck": "turbo run typecheck",
+        "test": "turbo run test",
+        "docs": "turbo run docs",
+        "bench": "node bench/run.ts"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "catalog:",
+        "@changesets/changelog-git": "catalog:",
+        "@changesets/cli": "catalog:",
+        "@types/node": "catalog:",
+        "tsx": "catalog:",
+        "turbo": "catalog:",
+        "typescript": "catalog:"
+    }
+}

@@ -1,0 +1,68 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "services/*"]
+
+[workspace.package]
+authors = ["Seaszn"]
+edition = "2024"
+version = "0.0.0"
+publish = false
+
+[workspace.dependencies]
+proc-macro2 = "1.0.107"
+enum-map = { version = "3.1.0", features = ["serde"] }
+rayon = "1.12.0"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+strum = { version = "0.28", features = ["derive"] }
+thiserror = "2.0.21"
+# Licences (crates/licence): a JWT signed with Ed25519, strictly verified.
+base64 = "0.23.1"
+clap = { version = "4.6.7", features = ["derive", "env"] }
+uuid = { version = "1.29.2", features = ["serde", "v4"] }
+
+axum = "0.8.9"
+dotenvy = "0.15.7"
+tokio = { version = "1.54.1", features = [
+    "macros",
+    "net",
+    "rt-multi-thread",
+    "signal",
+    "sync",
+] }
+
+# diesel = { version = "2.3.14", features = ["postgres_backend", "uuid"] }
+# diesel-async = { version = "0.9.2", features = [
+#     "postgres",
+#     "deadpool",
+#     "migrations",
+# ] }
+# diesel_migrations = "2.3.2"
+# The acceptor's TLS (crates/messaging, the `acceptor` feature), on the session's rustls and ring.
+tokio-rustls = { version = "0.26.6", default-features = false, features = [
+    "ring",
+    "tls12",
+] }
+rustls-native-certs = "0.8.2"
+# FIX over a WebSocket (crates/messaging): a client, synchronous over the session's own non-blocking
+# socket, which the trader's thread polls; the TLS is the session's rustls. No TLS of its own.
+tungstenite = { version = "0.30.0", default-features = false, features = [
+    "handshake",
+] }
+
+# Line tables alone: backtraces keep their files and lines, and debug artifacts shrink.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"
+
+# panic = "abort" is left out on purpose: napi-rs turns a Rust panic into a catchable
+# JS error, which needs unwinding. With abort, any panic kills the Node process.
+[profile.release]
+lto = true
+opt-level = 3
+strip = "symbols"
+# One unit after LTO, which inlines across the whole runtime: a binary's backtest 1.03–1.11× faster
+# on both kinds of core, a run from Node as fast (bench/RESULTS.md).
+codegen-units = 1

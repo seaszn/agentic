@@ -1,0 +1,20 @@
+{
+    "name": "@agentic/evm",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {},
+    "dependencies": {
+        "@chainlink/contracts": "catalog:",
+        "@nomicfoundation/hardhat-foundry": "catalog:",
+        "@openzeppelin/contracts": "catalog:",
+        "@openzeppelin/contracts-upgradeable": "catalog:"
+    },
+    "devDependencies": {
+        "@nomicfoundation/hardhat-ethers": "catalog:",
+        "@nomicfoundation/hardhat-toolbox": "catalog:",
+        "@openzeppelin/hardhat-upgrades": "catalog:",
+        "hardhat": "catalog:",
+        "hardhat-gas-reporter": "catalog:"
+    }
+}
