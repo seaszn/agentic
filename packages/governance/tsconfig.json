@@ -2,7 +2,6 @@
     "extends": "../../tsconfig.json",
     "compilerOptions": {
         "rootDir": ".",
-        // Hardhat 2 loads config and tests through ts-node as CommonJS
         "module": "nodenext",
         "moduleResolution": "nodenext",
         "verbatimModuleSyntax": false,
@@ -12,13 +11,13 @@
         ],
         "paths": {
             "+types": [
-                "./+types"
+                "./.types",
             ]
         },
     },
     "include": [
+        ".types",
+        "test",
         "hardhat.config.ts",
-        "+types",
-        "test"
     ]
 }
